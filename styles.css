@@ -788,6 +788,223 @@
             transform: scale(1.02);
         }
 
+        .portfolio-image,
+        .profile-circle img {
+            cursor: zoom-in;
+        }
+
+
+        /* =========================================================
+           IMAGE FULL VIEW (LIGHTBOX)
+        ========================================================= */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+
+            z-index: 10000;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            padding: 60px 20px 30px;
+
+            background: rgba(3, 6, 12, 0.92);
+
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+
+            cursor: zoom-out;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-image {
+            max-width: 95%;
+            max-height: 85vh;
+
+            object-fit: contain;
+
+            border-radius: 12px;
+
+            border: 1px solid var(--border);
+
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+
+            transform: scale(0.92);
+
+            transition: transform 0.3s ease;
+
+            cursor: default;
+        }
+
+        .lightbox.open .lightbox-image {
+            transform: scale(1);
+        }
+
+        .lightbox-caption {
+            margin-top: 15px;
+
+            color: var(--text);
+
+            font-size: 14px;
+            font-weight: bold;
+
+            letter-spacing: 1px;
+
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.06);
+
+            color: white;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        /* PDF inside the full view */
+
+        .lightbox-pdf {
+            display: none;
+
+            width: min(1000px, 95%);
+            height: 85vh;
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+
+            background: white;
+
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+
+            cursor: default;
+        }
+
+        .lightbox.pdf-mode .lightbox-pdf {
+            display: block;
+        }
+
+        .lightbox.pdf-mode .lightbox-image {
+            display: none;
+        }
+
+
+        /* PDF PREVIEW IN CARDS */
+
+        .pdf-preview {
+            position: relative;
+
+            width: 100%;
+            height: 230px;
+
+            margin-bottom: 20px;
+
+            border-radius: 14px;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+
+            overflow: hidden;
+
+            background: white;
+
+            cursor: zoom-in;
+
+            transition: 0.3s ease;
+        }
+
+        .pdf-preview iframe {
+            width: 100%;
+            height: 100%;
+
+            border: none;
+
+            /* clicks go to the card, not the PDF */
+            pointer-events: none;
+        }
+
+        .pdf-overlay {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+
+            padding-bottom: 15px;
+
+            background: linear-gradient(
+                to top,
+                rgba(7, 11, 20, 0.75),
+                transparent 55%
+            );
+
+            opacity: 0;
+
+            transition: 0.3s ease;
+        }
+
+        .pdf-overlay span {
+            padding: 8px 14px;
+
+            border-radius: 20px;
+
+            background: var(--blue);
+
+            color: white;
+
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .portfolio-card:hover .pdf-preview {
+            transform: scale(1.02);
+        }
+
+        .pdf-preview:hover .pdf-overlay {
+            opacity: 1;
+        }
+
+        /* On phones the label is always visible */
+        @media (max-width: 800px) {
+            .pdf-overlay {
+                opacity: 1;
+            }
+        }
+
+        .lightbox-close:hover {
+            background: var(--blue);
+            border-color: var(--blue);
+            transform: rotate(90deg);
+        }
+
 
         /* =========================================================
            CONTACT

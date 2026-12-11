@@ -466,6 +466,15 @@
         <div class="portfolio-grid">
 
 
+            <!--
+                HOW TO ADD A PDF:
+                1. Put your PDF in the same folder as index.html
+                2. Change BOTH "activity1.pdf" below to your PDF's file name
+                   (the one in <iframe src="..."> and the one in data-pdf="...")
+                3. To add more activities, copy one whole
+                   <div class="portfolio-card fade-up"> ... </div> block
+            -->
+
             <div class="portfolio-card fade-up">
 
                 <div class="card-number">
@@ -473,28 +482,34 @@
                 </div>
 
                 <h3>
-                    Programming Activity
-                </h3>
+                    Programming Activity Report
 
                 <p>
-                    Add your programming activity
-                    description here. You can include
-                    what you created and what you learned.
                 </p>
 
+                <!-- PDF PREVIEW -->
+                <div class="pdf-preview" data-pdf="report.pdf">
+
+                    <iframe
+                        src="report.pdf#toolbar=0&navpanes=0&view=FitH"
+                        title="Report PDF"
+                        tabindex="-1">
+                    </iframe>
+
+                    <div class="pdf-overlay">
+                        <span>📄 Click to view PDF</span>
+                    </div>
+
+                </div>
 
                 <div class="tags">
 
                     <span class="tag">
-                        Programming
+                        COMPLETE
                     </span>
 
                     <span class="tag">
-                        Coding
-                    </span>
-
-                    <span class="tag">
-                        Activity
+                        PDF
                     </span>
 
                 </div>
@@ -509,23 +524,35 @@
                 </div>
 
                 <h3>
-                    Computer Science Activity
+                    Programming Activity Interview Guide
                 </h3>
 
                 <p>
-                    Add another school activity,
-                    laboratory exercise, or academic
-                    output here.
                 </p>
+
+                <!-- PDF PREVIEW -->
+                <div class="pdf-preview" data-pdf="interview.pdf">
+
+                    <iframe
+                        src="interview.pdf#toolbar=0&navpanes=0&view=FitH"
+                        title="Interview Guide PDF"
+                        tabindex="-1">
+                    </iframe>
+
+                    <div class="pdf-overlay">
+                        <span>📄 Click to view PDF</span>
+                    </div>
+
+                </div>
 
                 <div class="tags">
 
                     <span class="tag">
-                        BSCS
+                        COMPLETE
                     </span>
 
                     <span class="tag">
-                        Practice
+                        PDF
                     </span>
 
                 </div>
@@ -1305,6 +1332,50 @@ to add image
 
 
 <!-- =========================================================
+     IMAGE FULL VIEW (LIGHTBOX)
+     Opens when you click any portfolio image or your profile photo.
+========================================================= -->
+
+<div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image full view">
+
+    <button
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Close full view">
+
+        ✕
+
+    </button>
+
+    <img
+        class="lightbox-image"
+        id="lightboxImage"
+        src=""
+        alt="">
+
+    <!-- Used when opening a PDF -->
+    <iframe
+        class="lightbox-pdf"
+        id="lightboxPdf"
+        src=""
+        title="PDF full view">
+    </iframe>
+
+    <p
+        class="lightbox-caption"
+        id="lightboxCaption">
+    </p>
+
+</div>
+
+
+
+<!-- =========================================================
      JAVASCRIPT
 ========================================================= -->
 
@@ -1574,6 +1645,194 @@ to add image
 
             }
         );
+
+
+
+    /* =========================================================
+       IMAGE FULL VIEW (LIGHTBOX)
+    ========================================================= */
+
+    const lightbox =
+        document.getElementById("lightbox");
+
+    const lightboxImage =
+        document.getElementById("lightboxImage");
+
+    const lightboxCaption =
+        document.getElementById("lightboxCaption");
+
+    const lightboxClose =
+        document.getElementById("lightboxClose");
+
+    const lightboxPdf =
+        document.getElementById("lightboxPdf");
+
+
+    // Caption: card label + title (e.g. "QUIZ 02 — Programming Quiz")
+    function getCaption(element, fallback) {
+
+        const card =
+            element.closest(".portfolio-card");
+
+        if (!card) {
+            return fallback;
+        }
+
+        const label =
+            card.querySelector(".card-number");
+
+        const title =
+            card.querySelector("h3");
+
+        return (label ? label.textContent.trim() + " — " : "") +
+               (title ? title.textContent.trim() : "");
+
+    }
+
+
+    function openLightbox() {
+
+        lightbox.classList.add("open");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    // Images that can be opened in full view
+    const viewableImages =
+        document.querySelectorAll(
+            ".portfolio-image, .profile-circle img"
+        );
+
+
+    viewableImages.forEach(
+        function (img) {
+
+            img.addEventListener(
+                "click",
+                function () {
+
+                    lightboxImage.src = img.src;
+                    lightboxImage.alt = img.alt;
+
+                    lightbox.classList.remove("pdf-mode");
+
+                    lightboxCaption.textContent =
+                        getCaption(img, img.alt);
+
+                    openLightbox();
+
+                }
+            );
+
+        }
+    );
+
+
+    // PDFs that can be opened in full view
+    const pdfPreviews =
+        document.querySelectorAll(".pdf-preview");
+
+
+    pdfPreviews.forEach(
+        function (preview) {
+
+            preview.addEventListener(
+                "click",
+                function () {
+
+                    const pdfFile =
+                        preview.getAttribute("data-pdf");
+
+
+                    // Phones usually can't show a PDF inside a page,
+                    // so open it in a new tab there instead.
+                    if (window.innerWidth <= 800) {
+
+                        window.open(pdfFile, "_blank");
+
+                        return;
+
+                    }
+
+
+                    lightboxPdf.src = pdfFile;
+
+                    lightbox.classList.add("pdf-mode");
+
+                    lightboxCaption.textContent =
+                        getCaption(preview, pdfFile);
+
+                    openLightbox();
+
+                }
+            );
+
+        }
+    );
+
+
+    function closeLightbox() {
+
+        lightbox.classList.remove("open");
+
+        document.body.style.overflow = "";
+
+
+        // Unload the PDF after the fade-out
+        setTimeout(
+            function () {
+
+                if (!lightbox.classList.contains("open")) {
+
+                    lightboxPdf.src = "";
+
+                    lightbox.classList.remove("pdf-mode");
+
+                }
+
+            },
+            300
+        );
+
+    }
+
+
+    // Close with the X button
+    lightboxClose.addEventListener(
+        "click",
+        closeLightbox
+    );
+
+
+    // Close when clicking the dark background
+    lightbox.addEventListener(
+        "click",
+        function (event) {
+
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+
+        }
+    );
+
+
+    // Close with the Escape key
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                lightbox.classList.contains("open")
+            ) {
+                closeLightbox();
+            }
+
+        }
+    );
 
 
 
