@@ -466,15 +466,6 @@
         <div class="portfolio-grid">
 
 
-            <!--
-                HOW TO ADD A PDF:
-                1. Put your PDF in the same folder as index.html
-                2. Change BOTH "activity1.pdf" below to your PDF's file name
-                   (the one in <iframe src="..."> and the one in data-pdf="...")
-                3. To add more activities, copy one whole
-                   <div class="portfolio-card fade-up"> ... </div> block
-            -->
-
             <div class="portfolio-card fade-up">
 
                 <div class="card-number">
@@ -482,17 +473,18 @@
                 </div>
 
                 <h3>
-                    Programming Activity Report
+                    Programming Activity
+                </h3>
 
                 <p>
                 </p>
 
-                <!-- PDF PREVIEW -->
-                <div class="pdf-preview" data-pdf="report.pdf">
+                <!-- PDF PREVIEW (change both file names to your PDF) -->
+                <div class="pdf-preview" data-pdf="activity1.pdf">
 
                     <iframe
-                        src="report.pdf#toolbar=0&navpanes=0&view=FitH"
-                        title="Report PDF"
+                        src="activity1.pdf#toolbar=0&navpanes=0&view=FitH"
+                        title="Activity 1 PDF"
                         tabindex="-1">
                     </iframe>
 
@@ -531,10 +523,10 @@
                 </p>
 
                 <!-- PDF PREVIEW -->
-                <div class="pdf-preview" data-pdf="Enterview.pdf">
+                <div class="pdf-preview" data-pdf="interview.pdf">
 
                     <iframe
-                        src="Enterview.pdf#toolbar=0&navpanes=0&view=FitH"
+                        src="interview.pdf#toolbar=0&navpanes=0&view=FitH"
                         title="Interview Guide PDF"
                         tabindex="-1">
                     </iframe>
@@ -876,7 +868,7 @@
         <div class="section-title fade-up">
 
             <span>
-                04
+                03
             </span>
 
             <h2>
@@ -905,10 +897,22 @@
                 </h3>
 
                 <p>
-                    Add your project description here.
-                    Explain what the project does and
-                    what programming language you used.
                 </p>
+
+                <!-- PDF PREVIEW (change both file names to your project PDF) -->
+                <div class="pdf-preview" data-pdf=" Project.pdf">
+
+                    <iframe
+                        src="Project.pdf#toolbar=0&navpanes=0&view=FitH"
+                        title="Project  PDF"
+                        tabindex="-1">
+                    </iframe>
+
+                    <div class="pdf-overlay">
+                        <span>📄 Click to view PDF</span>
+                    </div>
+
+                </div>
 
                 <div class="tags">
 
@@ -978,7 +982,7 @@ to add image
         <div class="section-title fade-up">
 
             <span>
-                05
+                04
             </span>
 
             <h2>
@@ -1050,7 +1054,7 @@ to add image
         <div class="section-title fade-up">
 
             <span>
-                06
+                05
             </span>
 
             <h2>
@@ -1078,10 +1082,6 @@ to add image
                 </h3>
 
                 <p>
-                    Add your final project description
-                    here. Explain what you created,
-                    the technologies you used, and
-                    what you learned.
                 </p>
 
                 <div class="tags">
@@ -1203,10 +1203,10 @@ to add image
                     <!-- EDIT: YOUR LINKEDIN -->
 
                     <a
-                        href="https://www.facebook.com/leonelvalle26"
+                        href="#"
                         target="_blank">
 
-                        FB
+                        IN
 
                     </a>
 
@@ -1214,10 +1214,10 @@ to add image
                     <!-- EDIT: YOUR GITHUB -->
 
                     <a
-                        href="https://github.com/leonelvalle261"
+                        href="#"
                         target="_blank">
 
-                         GH
+                        GH
 
                     </a>
 
@@ -1332,8 +1332,7 @@ to add image
 
 
 <!-- =========================================================
-     IMAGE FULL VIEW (LIGHTBOX)
-     Opens when you click any portfolio image or your profile photo.
+     FULL VIEW (LIGHTBOX) for images and PDFs
 ========================================================= -->
 
 <div
@@ -1341,15 +1340,13 @@ to add image
     id="lightbox"
     role="dialog"
     aria-modal="true"
-    aria-label="Image full view">
+    aria-label="Full view">
 
     <button
         class="lightbox-close"
         id="lightboxClose"
         aria-label="Close full view">
-
         ✕
-
     </button>
 
     <img
@@ -1358,7 +1355,6 @@ to add image
         src=""
         alt="">
 
-    <!-- Used when opening a PDF -->
     <iframe
         class="lightbox-pdf"
         id="lightboxPdf"
@@ -1649,40 +1645,27 @@ to add image
 
 
     /* =========================================================
-       IMAGE FULL VIEW (LIGHTBOX)
+       FULL VIEW (LIGHTBOX) - IMAGES AND PDFs
     ========================================================= */
 
-    const lightbox =
-        document.getElementById("lightbox");
-
-    const lightboxImage =
-        document.getElementById("lightboxImage");
-
-    const lightboxCaption =
-        document.getElementById("lightboxCaption");
-
-    const lightboxClose =
-        document.getElementById("lightboxClose");
-
-    const lightboxPdf =
-        document.getElementById("lightboxPdf");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const lightboxPdf = document.getElementById("lightboxPdf");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
 
 
     // Caption: card label + title (e.g. "QUIZ 02 — Programming Quiz")
     function getCaption(element, fallback) {
 
-        const card =
-            element.closest(".portfolio-card");
+        const card = element.closest(".portfolio-card");
 
         if (!card) {
             return fallback;
         }
 
-        const label =
-            card.querySelector(".card-number");
-
-        const title =
-            card.querySelector("h3");
+        const label = card.querySelector(".card-number");
+        const title = card.querySelector("h3");
 
         return (label ? label.textContent.trim() + " — " : "") +
                (title ? title.textContent.trim() : "");
@@ -1691,86 +1674,59 @@ to add image
 
 
     function openLightbox() {
-
         lightbox.classList.add("open");
-
         document.body.style.overflow = "hidden";
-
     }
 
 
-    // Images that can be opened in full view
-    const viewableImages =
-        document.querySelectorAll(
-            ".portfolio-image, .profile-circle img"
-        );
+    // Images
+    document
+        .querySelectorAll(".portfolio-image, .profile-circle img")
+        .forEach(function (img) {
+
+            img.addEventListener("click", function () {
+
+                lightboxImage.src = img.src;
+                lightboxImage.alt = img.alt;
+
+                lightbox.classList.remove("pdf-mode");
+
+                lightboxCaption.textContent = getCaption(img, img.alt);
+
+                openLightbox();
+
+            });
+
+        });
 
 
-    viewableImages.forEach(
-        function (img) {
+    // PDFs
+    document
+        .querySelectorAll(".pdf-preview")
+        .forEach(function (preview) {
 
-            img.addEventListener(
-                "click",
-                function () {
+            preview.addEventListener("click", function () {
 
-                    lightboxImage.src = img.src;
-                    lightboxImage.alt = img.alt;
+                const pdfFile = preview.getAttribute("data-pdf");
 
-                    lightbox.classList.remove("pdf-mode");
-
-                    lightboxCaption.textContent =
-                        getCaption(img, img.alt);
-
-                    openLightbox();
-
+                // Phones usually can't show a PDF inside a page,
+                // so open it in a new tab there instead.
+                if (window.innerWidth <= 800) {
+                    window.open(pdfFile, "_blank");
+                    return;
                 }
-            );
 
-        }
-    );
+                lightboxPdf.src = pdfFile;
 
+                lightbox.classList.add("pdf-mode");
 
-    // PDFs that can be opened in full view
-    const pdfPreviews =
-        document.querySelectorAll(".pdf-preview");
+                lightboxCaption.textContent = getCaption(preview, pdfFile);
 
+                openLightbox();
 
-    pdfPreviews.forEach(
-        function (preview) {
+            });
 
-            preview.addEventListener(
-                "click",
-                function () {
-
-                    const pdfFile =
-                        preview.getAttribute("data-pdf");
-
-
-                    // Phones usually can't show a PDF inside a page,
-                    // so open it in a new tab there instead.
-                    if (window.innerWidth <= 800) {
-
-                        window.open(pdfFile, "_blank");
-
-                        return;
-
-                    }
-
-
-                    lightboxPdf.src = pdfFile;
-
-                    lightbox.classList.add("pdf-mode");
-
-                    lightboxCaption.textContent =
-                        getCaption(preview, pdfFile);
-
-                    openLightbox();
-
-                }
-            );
-
-        }
-    );
+        });
 
 
     function closeLightbox() {
@@ -1779,60 +1735,38 @@ to add image
 
         document.body.style.overflow = "";
 
-
         // Unload the PDF after the fade-out
-        setTimeout(
-            function () {
+        setTimeout(function () {
 
-                if (!lightbox.classList.contains("open")) {
+            if (!lightbox.classList.contains("open")) {
+                lightboxPdf.src = "";
+                lightbox.classList.remove("pdf-mode");
+            }
 
-                    lightboxPdf.src = "";
-
-                    lightbox.classList.remove("pdf-mode");
-
-                }
-
-            },
-            300
-        );
+        }, 300);
 
     }
 
 
-    // Close with the X button
-    lightboxClose.addEventListener(
-        "click",
-        closeLightbox
-    );
+    lightboxClose.addEventListener("click", closeLightbox);
 
+    // Click the dark background to close
+    lightbox.addEventListener("click", function (event) {
 
-    // Close when clicking the dark background
-    lightbox.addEventListener(
-        "click",
-        function (event) {
-
-            if (event.target === lightbox) {
-                closeLightbox();
-            }
-
+        if (event.target === lightbox) {
+            closeLightbox();
         }
-    );
 
+    });
 
-    // Close with the Escape key
-    document.addEventListener(
-        "keydown",
-        function (event) {
+    // Esc key to close
+    document.addEventListener("keydown", function (event) {
 
-            if (
-                event.key === "Escape" &&
-                lightbox.classList.contains("open")
-            ) {
-                closeLightbox();
-            }
-
+        if (event.key === "Escape" && lightbox.classList.contains("open")) {
+            closeLightbox();
         }
-    );
+
+    });
 
 
 
